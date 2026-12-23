@@ -1,6 +1,6 @@
 # Urban innovation across 41 Chinese cities
 
-Data and Python code for **Beyond Planar Mixed-Use and Soft-vs-Hard Dichotomies: Block-Level Differentiation of Urban Innovation Activities across 41 Chinese Cities** by Changfeng Li, Yingjie Hu and Wangshu Mu.
+This repository provides the data, Python code and supporting documentation for peer review of **Beyond Planar Mixed-Use and Soft-vs-Hard Dichotomies: Block-Level Differentiation of Urban Innovation Activities across 41 Chinese Cities** by Changfeng Li, Yingjie Hu and Wangshu Mu.
 
 The analysis covers 32,720 urban blocks. Four overlapping labels identify knowledge production, business incubation, technological R&D and industrial application. Six Bayesian multilevel models compare the built environments of these activities within cities and predominant land uses.
 
