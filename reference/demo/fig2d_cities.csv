@@ -1,0 +1,19 @@
+﻿indicator,city,city_zh,hotspot_valid_blocks,other_valid_blocks,hotspot_median_percentile,other_median_percentile,difference_percentile_points,included_in_panel_d
+Firm density,City A,City A,88,40,60.9375,28.515625,32.421875,True
+Firm density,City B,City B,88,48,59.9264705882353,33.0882352941176,26.8382352941176,True
+Firm density,City C,City C,88,56,56.25,34.0277777777778,22.2222222222222,True
+Estimated gross FAR,City A,City A,88,36,55.6451612903226,31.8548387096774,23.7903225806452,True
+Estimated gross FAR,City B,City B,88,44,57.5757575757576,32.5757575757576,25,True
+Estimated gross FAR,City C,City C,88,52,57.5,33.2142857142857,24.2857142857143,True
+Metro population coverage,City A,City A,88,40,59.5703125,38.28125,21.2890625,True
+Metro population coverage,City B,City B,88,48,58.0882352941176,44.1176470588235,13.9705882352941,True
+Metro population coverage,City C,City C,0,0,,,,False
+Distance to public center,City A,City A,88,40,42.1875,67.1875,-25,True
+Distance to public center,City B,City B,88,48,45.2205882352941,61.3970588235294,-16.1764705882353,True
+Distance to public center,City C,City C,88,56,41.6666666666667,60.4166666666667,-18.75,True
+Commercial diversity,City A,City A,88,40,52.34375,46.875,5.46875,True
+Commercial diversity,City B,City B,88,48,45.5882352941176,58.0882352941176,-12.5,True
+Commercial diversity,City C,City C,88,56,53.4722222222222,44.4444444444444,9.02777777777778,True
+Land-use mix entropy,City A,City A,88,40,50.78125,48.046875,2.734375,True
+Land-use mix entropy,City B,City B,88,48,58.0882352941176,37.5,20.5882352941176,True
+Land-use mix entropy,City C,City C,88,56,54.8611111111111,43.0555555555556,11.8055555555556,True

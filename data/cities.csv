@@ -1,0 +1,42 @@
+city_zh,city,code,map_code,region,admin,tier,longitude,latitude,geonames_id
+北京市,Beijing,110100,110000,East,Municipality,Megacity,116.39723,39.9075,1816670
+天津市,Tianjin,120100,120000,East,Municipality,Megacity,117.17667,39.14222,1792947
+石家庄市,Shijiazhuang,130100,130100,East,Prov. capital,Type I large,114.47861,38.04139,1795270
+太原市,Taiyuan,140100,140100,Central,Prov. capital,Type I large,112.56028,37.86944,1793511
+呼和浩特市,Hohhot,150100,150100,West,Prov. capital,Type II large,111.65222,40.81056,2036892
+沈阳市,Shenyang,210100,210100,Northeast,Prov. capital,Supercity,123.43278,41.79222,2034937
+大连市,Dalian,210200,210200,Northeast,State-plan city,Type I large,121.60222,38.91222,1814087
+长春市,Changchun,220100,220100,Northeast,Prov. capital,Supercity,125.32278,43.88,2038180
+哈尔滨市,Harbin,230100,230100,Northeast,Prov. capital,Supercity,126.65,45.75,2037013
+上海市,Shanghai,310100,310000,East,Municipality,Megacity,121.45806,31.22222,1796236
+南京市,Nanjing,320100,320100,East,Prov. capital,Supercity,118.77778,32.06167,1799962
+无锡市,Wuxi,320200,320200,East,YRD core city,Type I large,120.28857,31.56887,1790923
+常州市,Changzhou,320400,320400,East,YRD core city,Type I large,119.95401,31.77359,1815456
+苏州市,Suzhou,320500,320500,East,YRD core city,Supercity,120.59538,31.30408,1886760
+杭州市,Hangzhou,330100,330100,East,Prov. capital,Megacity,120.16142,30.29365,1808926
+宁波市,Ningbo,330200,330200,East,State-plan city,Type I large,121.54945,29.87819,1799397
+合肥市,Hefei,340100,340100,Central,Prov. capital,Supercity,117.28083,31.86389,1808722
+福州市,Fuzhou,350100,350100,East,Prov. capital,Type I large,119.30611,26.06139,1810821
+厦门市,Xiamen,350200,350200,East,State-plan city,Type I large,118.08187,24.47979,1790645
+南昌市,Nanchang,360100,360100,Central,Prov. capital,Type I large,115.85306,28.68396,1800163
+济南市,Jinan,370100,370100,East,Prov. capital,Supercity,116.99722,36.66833,1805753
+青岛市,Qingdao,370200,370200,East,State-plan city,Supercity,120.38042,36.06488,1797929
+郑州市,Zhengzhou,410100,410100,Central,Prov. capital,Supercity,113.64861,34.75778,1784658
+武汉市,Wuhan,420100,420100,Central,Prov. capital,Megacity,114.26667,30.58333,1791247
+长沙市,Changsha,430100,430100,Central,Prov. capital,Supercity,112.97087,28.19874,1815577
+广州市,Guangzhou,440100,440100,East,Prov. capital,Megacity,113.25,23.11667,1809858
+深圳市,Shenzhen,440300,440300,East,State-plan city,Megacity,114.0683,22.54554,1795565
+佛山市,Foshan,440600,440600,East,PRD core city,Supercity,113.13148,23.02677,1811103
+东莞市,Dongguan,441900,441900,East,PRD core city,Type I large,113.74866,23.01797,1812545
+南宁市,Nanning,450100,450100,West,Prov. capital,Supercity,108.31667,22.81667,1799869
+海口市,Haikou,460100,460100,East,Prov. capital,Type II large,110.34651,20.03421,1809078
+重庆市,Chongqing,500100,500000,West,Municipality,Megacity,106.55771,29.56026,1814906
+成都市,Chengdu,510100,510100,West,Prov. capital,Megacity,104.06667,30.66667,1815286
+贵阳市,Guiyang,520100,520100,West,Prov. capital,Type I large,106.71667,26.58333,1809461
+昆明市,Kunming,530100,530100,West,Prov. capital,Supercity,102.71833,25.03889,1804651
+拉萨市,Lhasa,540100,540100,West,Prov. capital,Medium,91.1,29.65,1280737
+西安市,Xi’an,610100,610100,West,Prov. capital,Megacity,108.92861,34.25833,1790630
+兰州市,Lanzhou,620100,620100,West,Prov. capital,Type I large,103.83987,36.05701,1804430
+西宁市,Xining,630100,630100,West,Prov. capital,Type II large,101.75739,36.62554,1788852
+银川市,Yinchuan,640100,640100,West,Prov. capital,Type II large,106.27306,38.46806,1786657
+乌鲁木齐市,Ürümqi,650100,650100,West,Prov. capital,Type I large,87.60046,43.80096,1529102

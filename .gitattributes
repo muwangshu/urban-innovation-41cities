@@ -1,0 +1,4 @@
+# Preserve source bytes (line endings and UTF-8 BOMs) on every platform.
+* -text
+*.png binary
+*.pdf binary

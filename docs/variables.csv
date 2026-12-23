@@ -1,0 +1,104 @@
+﻿position,field,label_en,source_description_zh,source_unit_or_note_zh,used_in_study,analysis_rule,empty_cells,whitespace_cells,null_markers
+1,OBJECTID_12_13 *,Source GIS feature identifier,/,,0,,0,0,0
+2,Shape *,Geometry type,/,,0,,0,0,0
+3,OBJECTID_12,Source GIS identifier,/,,0,,0,0,0
+4,OBJECTID,Unique block identifier,/,,1,Primary key and case linkage,0,0,0
+5,单元面,Source GIS attribute,/,,0,,0,0,0
+6,homepop21_,Residential population density in 2021,居住人口密度2021,,0,,0,0,0
+7,homepop23_,Residential population density in 2023,居住人口密度2023,,0,,0,0,0
+8,homepop231,Change in residential population density from 2021 to 2023,居住人口密度变化2021-2023,,0,,0,0,0
+9,wlsw21_md,Non-local business visitor density in 2021,外来商务人口密度2021,,0,,0,0,0
+10,wlsw23_md,Non-local business visitor density in 2023,外来商务人口密度2023,,0,,0,0,0
+11,wlsw23_21_,Change in non-local business visitor density from 2021 to 2023,外来商务人口密度变化2021-2023,,0,,0,0,0
+12,wlxx21_md,Non-local leisure visitor density in 2021,外来休闲人口密度2021,,0,,0,0,0
+13,wlxx23_md,Non-local leisure visitor density in 2023,外来休闲人口密度2023,,0,,0,0,0
+14,wlxx23_21_,Change in non-local leisure visitor density from 2021 to 2023,外来休闲人口密度变化2021-2023,,0,,0,0,0
+15,bdxx21_md,Local leisure visitor density in 2021,本地休闲人口密度2021,,0,,0,0,0
+16,bdxx23_md,Local leisure visitor density in 2023,本地休闲人口密度2023,,0,,0,0,0
+17,bdxx23_21_,Change in local leisure visitor density from 2021 to 2023,本地休闲人口密度变化2021-2023,,0,,0,0,0
+18,DSMC,City name for analysis,城市名称,,1,Grouping key for ranks and comparisons,0,0,0
+19,DSDM,City code,城市代码,,0,,0,0,0
+20,CSMC,Additional source city field,/,,0,,0,2263,0
+21,BZ,Source auxiliary field,/,,0,,0,32720,0
+22,公交站,Bus stop density,公交站点密度,个/km2,0,,0,0,0
+23,最近轨,Distance to nearest rail transit stop,街区距离轨交站点距离,,0,,0,0,0
+24,PJJZGD,Estimated mean building height,平均建筑高度,,1,m. Must be positive for FAR,0,0,0
+25,MRJL,Estimated gross floor area ratio,毛容积率,,1,"Ratio. Retain if JZMD, PJJZGD and MRJL are all positive",0,0,0
+26,JZMD,Building footprint ratio,建筑密度,,1,Ratio. Must be positive for FAR,0,0,0
+27,QYSL,Registered firm count,企业数量,,1,"Count. Divide by JFMJ then multiply by 1,000,000",0,0,0
+28,QYMD,Provider firm density,企业密度,,0,,0,0,0
+29,ZYDLX,Predominant land use,主要用地类型,,1,Stratum assignment and shares,0,51,0
+30,YDHHD,Planar land-use mix entropy,用地混合度,,1,Entropy. Set three negative roundoff values to zero,0,0,0
+31,JFMJ,Block area,街坊面积,,1,m². Positive area for density and natural logarithm,0,0,0
+32,ZHYYFGBL,General hospital coverage,综合医院覆盖比例,,0,,0,0,0
+33,SQWSFGBL,Community health facility coverage,社区卫生覆盖比例,,0,,0,0,0
+34,YEYFGBL,Kindergarten coverage,幼儿园覆盖比例,,0,,0,0,0
+35,TYSSFGBL,Sports facility coverage,体育设施覆盖比例,,0,,0,0,0
+36,XXFGBL,Primary school coverage,小学覆盖比例,,0,,0,0,0
+37,ZXFGBL,Secondary school coverage,中学覆盖比例,,0,,0,0,0
+38,WHHDFGBL,Cultural facility coverage,文化活动覆盖比例,,0,,0,0,0
+39,MZFGBL,Outpatient clinic coverage,门诊覆盖比例,,0,,0,0,0
+40,SYSSSL,Commercial establishment count,商业设施数量,,0,,0,0,0
+41,SYSSMD,Commercial establishment density,商业设施密度,,0,,0,0,0
+42,SYSSDYX,Commercial establishment diversity,商业设施多样性,,1,Provider index used directly,0,0,0
+43,DTFGBL,Population covered by metro,地铁覆盖人口比例,,1,Percent. Keep source precision and exclude cities with no variation from ranks,0,0,0
+44,ZBMJ,Vegetation area,植被面积,,0,,0,0,0
+45,LHFGD,Green coverage,绿化覆盖度,,0,,0,0,0
+46,STMJ,Water area,水体面积,,0,,0,0,0
+47,LLKJB,Blue and green space share,蓝绿空间占比,绿地和水体面积占街区的比例,0,,0,0,0
+48,BZ_1,Source auxiliary field,/,,0,,0,32720,0
+49,JZRKSL,Residential population count,居住人口数量,,0,,0,0,0
+50,JZRKMD,Residential population density,居住人口密度,,0,,0,0,0
+51,JYRKSL,Employment count,就业人口数量,,0,,0,0,0
+52,JYRKMD,Employment density,就业人口密度,,0,,0,0,0
+53,ZZB,Jobs-to-housing ratio,职住比,,0,,0,0,0
+54,GJFGRKBL,Population share covered by bus services,公交覆盖人口比例,,0,,0,0,0
+55,OBJECTID_1,Source GIS identifier,/,,0,,0,0,0
+56,单元ID,Source unit identifier,/,,0,,0,0,0
+57,单元_1,Auxiliary unit field,/,,0,,0,0,0
+58,JCD,Compactness,紧凑度,,0,,0,0,0
+59,mean_mrjl,Mean gross floor area ratio,平均毛容积率,,0,,0,0,0
+60,LJSN,Distance to nearby transport hub,临近交通枢纽距离,,0,,0,0,0
+61,LJZD,Distance to nearby administrative center,临近行政中心距离,,0,,0,0,0
+62,LWMD,Street network length per unit area,路网密度,,1,"m/m². Multiply by 1,000 to obtain km/km² for the case calculation",0,0,0
+63,DSMC_1,Additional source city name,/,,0,,0,0,0
+64,DSDM_1,Additional source city code,/,,0,,0,0,0
+65,产业密,Business facility density,商务设施密度,,0,,0,0,0
+66,休闲密,Leisure facility density,休闲设施密度,,0,,0,0,0
+67,居住密,Residential facility density,居住设施密度,,0,,0,0,0
+68,产业多,Business facility diversity,商务设施多样性,,0,,0,0,0
+69,休闲多,Leisure facility diversity,休闲设施多样性,,0,,0,0,0
+70,居住多,Residential facility diversity,居住设施多样性,,0,,0,0,0
+71,Shape_Leng,Source GIS length attribute,/,,0,,0,0,0
+72,Shape_Le_1,Source GIS length attribute,/,,0,,0,0,0
+73,Shape_Ar_1,Source GIS area attribute,/,,0,,0,0,0
+74,count_科研机构,Research institution count,科研机构数,,0,,0,0,0
+75,count_高校,University count,高校数量,,0,,0,0,0
+76,count_重点实验室,Key laboratory count,重点实验室数量,,0,,0,0,0
+77,count_工程技术研究中心,Engineering technology research center count,工程技术研究中心数量,,0,,0,0,0
+78,count_企业技术中心,Enterprise technology center count,企业技术中心数量,,0,,0,0,0
+79,count_企业孵化器,Business incubator count,企业孵化器数量,,0,,0,0,0
+80,count_高新企业,High-tech enterprise count,高新企业数量,,0,,0,0,0
+81,count_独角兽企业,Unicorn enterprise count,独角兽企业数量,,0,,0,0,0
+82,count_瞪羚企业,Gazelle enterprise count,瞪羚企业数量,,0,,0,0,0
+83,Count_,Auxiliary source count,/,,0,,0,0,13090
+84,知识主体,Knowledge production entity count,知识类创新主体数量,,1,Entity count. Sum within the hotspot union and all blocks for K,0,0,0
+85,产业主体,Technological R&D entity count,产业类创新主体数量,,1,Entity count. Sum within the hotspot union and all blocks for R,0,0,0
+86,服务主体,Business incubation entity count,服务类创新主体数量,,1,Entity count. Sum within the hotspot union and all blocks for S,0,0,0
+87,应用主体,Industrial application entity count,应用类创新主体数量,,1,Entity count. Sum within the hotspot union and all blocks for A,0,0,0
+88,创新主体,Combined innovation entity count,四类创新主体数量z,,0,,0,0,0
+89,知识热点,Knowledge production agglomeration grade,是否知识热点街区分级,根据arcgis中hotspot算法识别分级,1,"Grade. Set K to one at grade 2 or 3, otherwise zero",0,0,0
+90,产业热点,Technological R&D agglomeration grade,是否产业热点街区分级,根据arcgis中hotspot算法识别分级,1,"Grade. Set R to one at grade 2 or 3, otherwise zero",0,0,0
+91,服务热点,Business incubation agglomeration grade,是否服务热点街区分级,根据arcgis中hotspot算法识别分级,1,"Grade. Set S to one at grade 2 or 3, otherwise zero",0,0,0
+92,应用热点,Industrial application agglomeration grade,是否应用热点街区分级,根据arcgis中hotspot算法识别分级,1,"Grade. Set A to one at grade 2 or 3, otherwise zero",0,0,0
+93,知识,Source knowledge label,是否知识创新街区,hotspot分级为2或者3,0,,30448,0,0
+94,产业,Source R&D label,是否产业创新街区,hotspot分级为2或者3,0,,30932,0,0
+95,服务,Source incubation label,是否服务创新街区,hotspot分级为2或者3,0,,31831,0,0
+96,应用,Source application label,是否应用创新街区,hotspot分级为2或者3,0,,30882,0,0
+97,综合,Source combined classification,创新街区类型,根据四类创新街区的识别结果进行综合,0,,28005,0,0
+98,创新,Auxiliary source innovation field,/,,0,,0,0,0
+99,Shape_Length,Source GIS length attribute,/,,0,,0,0,0
+100,Shape_Area,Source GIS area attribute,/,,0,,0,0,0
+101,距离公共中心距离,Distance to nearest public center,街区距离公共中心距离,,1,"m. Divide by 1,000 for km",0,0,0
+102,距离轨交站点距离,Distance to rail transit stop,街区距离轨交站点距离,,0,,0,0,0
+103,距离创新源距离,Distance to innovation source,街区距离创新源距离,,0,,0,0,0

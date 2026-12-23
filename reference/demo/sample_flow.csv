@@ -1,0 +1,7 @@
+﻿metric,blocks,valid,invalid_before_city_filter,excluded_by_city_filter,cities
+firm,408,408,0,0,3
+far,408,396,12,0,3
+metro,408,264,0,144,2
+dist,408,408,0,0,3
+shops_div,408,408,0,0,3
+mix,408,408,0,0,3

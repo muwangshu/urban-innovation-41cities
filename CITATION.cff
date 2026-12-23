@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this version of the replication materials and the associated study."
+title: "Beyond Planar Mixed-Use and Soft-vs-Hard Dichotomies: Block-Level Differentiation of Urban Innovation Activities across 41 Chinese Cities — Data and code"
+type: software
+authors:
+  - family-names: Li
+    given-names: Changfeng
+  - family-names: Hu
+    given-names: Yingjie
+  - family-names: Mu
+    given-names: Wangshu
+version: "1.0.0"
+keywords:
+  - urban innovation
+  - land use
+  - Bayesian multilevel models
+  - urban blocks
+  - China

@@ -1,0 +1,7 @@
+﻿indicator,valid_cities,positive,tied,negative,median_difference
+Firm density,3,3,0,0,26.8382352941176
+Estimated gross FAR,3,3,0,0,24.2857142857143
+Metro population coverage,2,2,0,0,17.6298253676471
+Distance to public center,3,0,0,3,-18.75
+Commercial diversity,3,2,0,1,5.46875
+Land-use mix entropy,3,3,0,0,11.8055555555556
