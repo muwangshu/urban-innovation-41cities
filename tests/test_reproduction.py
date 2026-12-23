@@ -9,7 +9,7 @@ import pandas as pd
 from scipy.special import ndtr
 from scipy.sparse import csr_matrix
 
-from src.inputs import DATA, LANDS, STAGES, read_blocks, ranks, write
+from src.inputs import COLUMNS, DATA, LANDS, STAGES, read_blocks, ranks, write
 from src.analysis import pair_sample, difference, cluster
 from src.posterior import Design, Posterior, LAND_BASIS
 from src.validate import SOURCE, replay, checks
@@ -25,7 +25,7 @@ class Processing(unittest.TestCase):
             b = pd.read_csv(DATA / "synthetic.csv")
             pd.testing.assert_frame_equal(a, b, rtol=1e-12, atol=1e-12)
             self.assertEqual(len(a), 408)
-            self.assertEqual(len(a.columns), 21)
+            self.assertEqual(set(a.columns), set(COLUMNS))
 
     def test_fields_and_threshold(self):
         d = read_blocks(DATA / "synthetic.csv")
@@ -144,7 +144,7 @@ class PublishedTables(unittest.TestCase):
             path = Path(tmp)
             replay(path)
             r = checks(path, "replay")
-            self.assertEqual(len(r["reference_comparisons"]), 20)
+            self.assertEqual(len(r["reference_comparisons"]), 19)
             e = pd.read_csv(path / "fig4_contrasts.csv")
             e.loc[0, "median"] += 0.025
             write(e, path / "fig4_contrasts.csv")

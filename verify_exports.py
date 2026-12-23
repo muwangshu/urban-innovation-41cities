@@ -13,8 +13,6 @@ SHEETS = [
     ("微观区位计算结果", "Sheet1", "blocks", 32721, 103),
     ("微观区位计算结果", "字段名称", "block_fields", 104, 3),
     ("城市类型_更新", "Sheet1", "city_types", 696, 4),
-    ("案例街区", "Sheet1", "case_sources", 17, 4),
-    ("案例街区", "Sheet2", "case_ids", 8, 8),
 ]
 PUBLIC = Path(__file__).resolve().parent / "data" / "raw"
 

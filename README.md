@@ -4,7 +4,7 @@ This repository provides the data, Python code and supporting documentation for 
 
 The analysis covers 32,720 urban blocks. Four overlapping labels identify knowledge production, business incubation, technological R&D and industrial application. Six Bayesian multilevel models compare the built environments of these activities within cities and predominant land uses.
 
-**Version 1.0.0** includes the complete 103-field source table, cleaned observations, model inputs, 20 reference tables and the scripts for all five figures. The full analysis runs locally with the files in this repository.
+The repository includes the complete 103-field source table, cleaned observations, model inputs, 19 reference tables and the scripts for all five figures. All files needed to reproduce the 41-city statistical analysis are included.
 
 ## Reproduce the study
 
@@ -39,7 +39,7 @@ Tested on Windows x86-64 with CPython 3.12.12. A full run on the test computer t
 
 | Task | Command | What is estimated |
 | --- | --- | --- |
-| Full replication | `python run.py full` | Starts with all 32,720 blocks and the raw case assignments |
+| Full replication | `python run.py full` | Starts with the 32,720 source records and the city classification |
 | Numerical results only | `python run.py full --no-figures` | Same fit and tables, without plotting |
 | Model replication | `python refit.py` | Starts with the 2,864-row fitted sample and recomputes Figs. 4–5 statistics |
 | Check archived summaries | `python run.py replay` | Uses the supplied posterior estimates, reclusters and redraws all figures |
@@ -55,6 +55,6 @@ Tested on Windows x86-64 with CPython 3.12.12. A full run on the test computer t
 | How were variables defined? | [103-field dictionary](docs/variables.csv) · [Input and coding guide](docs/INPUTS.md) |
 | Which blocks entered each comparison? | [Cleaned data](data/processed/blocks_clean.csv) · [Model input](data/processed/model_input.csv) · [Pair membership](data/processed/pair_membership.csv) |
 | How were contrasts computed? | [Methods and equations](docs/METHODS.md) · [Model code](src/analysis.py) · [Posterior calculations](src/posterior.py) |
-| What supports each figure or table? | [Result index and case sources](docs/RESULTS.md) · [Reference tables](source_data/) · [Validation](docs/VERIFICATION.md) |
+| Which outputs support the quantitative findings? | [Result index](docs/RESULTS.md) · [Reference tables](source_data/) · [Validation](docs/VERIFICATION.md) |
 
 For citation and permitted uses, see [CITATION.cff](CITATION.cff) and [rights and attribution](RIGHTS.md).

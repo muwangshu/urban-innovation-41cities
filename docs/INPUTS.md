@@ -4,11 +4,11 @@
 
 Analysis starts at the 2025 CAUPD micro-location assessment, a cross-sectional block table. It supplies the four local agglomeration grades and environmental indices. The provider integrated enterprise registers, points of interest and Getis–Ord Gi* statistics upstream. The spatial weights, neighborhood parameters, entity geocoding, individual trajectories and original block polygons are outside this release. No step here estimates those grades from counts. See [data provenance](../DATA_AVAILABILITY.md) for the provider and original file inventory.
 
-The study reader uses only 21 of the 103 columns in the export. One row represents one block. The three key columns and the 18 numeric columns below are required in a UTF-8 comma-separated file with a header. A UTF-8 byte-order mark is accepted. Field names are case-sensitive.
+The study reader uses 20 of the 103 columns in the export. One row represents one block. The three key columns and the 17 numeric columns below are required in a UTF-8 comma-separated file with a header. A UTF-8 byte-order mark is accepted. Field names are case-sensitive.
 
 | Field | Meaning and treatment |
 | --- | --- |
-| `OBJECTID` | Unique record identifier, also used with city to join the case crosswalk |
+| `OBJECTID` | Unique block identifier for linking records across analytical tables |
 | `DSMC` | City name. This is the grouping key, after trimming whitespace |
 | `ZYDLX` | Predominant land-use class of the whole block, after trimming whitespace |
 | `JFMJ` | Block area in m². Positive area enters log area and the density denominator |
@@ -18,7 +18,6 @@ The study reader uses only 21 of the 103 columns in the export. One row represen
 | `DTFGBL` | Metro population coverage in the provider's percentage units. Preserve the recorded precision before ranking |
 | `SYSSDYX` | Commercial diversity index, as provided |
 | `距离公共中心距离` | Distance to the nearest public centre in metres. Divide by 1,000 for kilometres. Ascending ranks measure greater distance |
-| `LWMD` | Street length per unit area in m/m². Multiply by 1,000 for km/km² in Section 5 |
 | `知识热点`, `知识主体` | K, knowledge production. Grade and entity count |
 | `服务热点`, `服务主体` | S, business incubation. Grade and entity count |
 | `产业热点`, `产业主体` | R, technological R&D. Grade and entity count |
@@ -41,17 +40,16 @@ Table 3 percentages use every block in the row as the denominator, including min
 
 ## Cleaned and model-ready data
 
-The five files in [data/processed](../data/processed/) are rebuilt by [preparation.py](../src/preparation.py). Use OBJECTID as the unique block key. Whitespace-only land designations become missing. The 51 such records remain in the descriptive denominators.
+The four files in [data/processed](../data/processed/) are rebuilt by [preparation.py](../src/preparation.py). Use OBJECTID as the unique block key. Whitespace-only land designations become missing. The 51 such records remain in the descriptive denominators.
 
 | File | Records | Columns and interpretation |
 | --- | ---: | --- |
-| `blocks_clean.csv` | 32,720 | `city` and `land` are trimmed DSMC and ZYDLX. JFMJ is area in square metres. `log_area` is its natural logarithm. K, S, R, A are binary indicators. `labels` is their sum. `hotspot` flags any label and `multiple` flags at least two. `far_valid` and `entropy_adjusted` record the two cleaning decisions. Road density is in km/km². |
+| `blocks_clean.csv` | 32,720 | `city` and `land` are trimmed DSMC and ZYDLX. JFMJ is area in square metres. `log_area` is its natural logarithm. K, S, R, A are binary indicators. `labels` is their sum. `hotspot` flags any label and `multiple` flags at least two. `far_valid` and `entropy_adjusted` record the two cleaning decisions. |
 | `city_crosswalk.csv` | 41 | Links the sample and map codes to the original Chinese city classification. Join on DSMC and 城市. |
-| `case_crosswalk.csv` | 23 | Expands the five ID columns of each case row. Rows and columns start at 1 in the source sheet. The two records flagged `used_for_road_density` enter Section 5. |
 | `model_input.csv` | 2,864 | Identifier plus 13 inputs. The four labels and natural log area are centered inside each fitted design. Missing z values mark exclusion from that outcome. Retain row order for replication. |
 | `pair_membership.csv` | 35,933 | One row per included block, outcome and pair. Side identifies the observed focal label. Counts overlap across pairs and outcomes. Join OBJECTID to the clean table to recover city, land and other labels. |
 
-For each of `firm`, `far`, `mix`, `metro`, `shops_div`, `dist`, the clean table contains the analytical value, its percentile with prefix `pct_`, its normal score with prefix `z_` and the model inclusion flag with prefix `fit_`. Binary flags use 1 for inclusion or presence and 0 otherwise. Missing values in the processed files are empty. Firm density is firms/km², gross FAR is a ratio, mix is entropy, metro is percent, commercial diversity is a provider index and distance is km. See [the bilingual dictionary](variables.csv) for the 103 original names in order, field descriptions, 21 analysis rules and missing-value counts. Fields without source-defined units are left unspecified.
+For each of `firm`, `far`, `mix`, `metro`, `shops_div`, `dist`, the clean table contains the analytical value, its percentile with prefix `pct_`, its normal score with prefix `z_` and the model inclusion flag with prefix `fit_`. Binary flags use 1 for inclusion or presence and 0 otherwise. Missing values in the processed files are empty. Firm density is firms/km², gross FAR is a ratio, mix is entropy, metro is percent, commercial diversity is a provider index and distance is km. See [the bilingual dictionary](variables.csv) for the 103 original names in order, field descriptions, 20 analysis rules and missing-value counts. Fields without source-defined units are left unspecified.
 
 The 2,864-row model input retains the full-sample normal scores. For the FAR model, 2,788 values are present. Compute ranks on all valid blocks of each city before filtering to a fitted sample.
 

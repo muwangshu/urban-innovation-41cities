@@ -2,7 +2,7 @@
 1,OBJECTID_12_13 *,Source GIS feature identifier,/,,0,,0,0,0
 2,Shape *,Geometry type,/,,0,,0,0,0
 3,OBJECTID_12,Source GIS identifier,/,,0,,0,0,0
-4,OBJECTID,Unique block identifier,/,,1,Primary key and case linkage,0,0,0
+4,OBJECTID,Unique block identifier,/,,1,Unique block identifier,0,0,0
 5,单元面,Source GIS attribute,/,,0,,0,0,0
 6,homepop21_,Residential population density in 2021,居住人口密度2021,,0,,0,0,0
 7,homepop23_,Residential population density in 2023,居住人口密度2023,,0,,0,0,0
@@ -60,7 +60,7 @@
 59,mean_mrjl,Mean gross floor area ratio,平均毛容积率,,0,,0,0,0
 60,LJSN,Distance to nearby transport hub,临近交通枢纽距离,,0,,0,0,0
 61,LJZD,Distance to nearby administrative center,临近行政中心距离,,0,,0,0,0
-62,LWMD,Street network length per unit area,路网密度,,1,"m/m². Multiply by 1,000 to obtain km/km² for the case calculation",0,0,0
+62,LWMD,Street network length per unit area,路网密度,,0,,0,0,0
 63,DSMC_1,Additional source city name,/,,0,,0,0,0
 64,DSDM_1,Additional source city code,/,,0,,0,0,0
 65,产业密,Business facility density,商务设施密度,,0,,0,0,0

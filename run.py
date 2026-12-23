@@ -12,7 +12,7 @@ import time
 os.environ.setdefault("MPLBACKEND", "Agg")
 from src import __version__
 from src.inputs import ROOT, DATA, RAW_FILE, digest, read_blocks
-from src.tables import CASE_FILE, summarize
+from src.tables import summarize
 from src.analysis import fit_models
 from src.validate import replay, checks
 
@@ -28,19 +28,16 @@ def arguments():
     p.add_argument("--no-figures", action="store_true", help="Run tables and checks only")
     p.add_argument("--dpi", type=int, default=420, choices=range(100, 601), metavar="100..600")
     a = p.parse_args()
-    a.cases = None
     if a.mode != "custom" and a.input:
         p.error("--input applies to custom only")
     if a.mode == "custom" and not a.input:
         p.error("custom requires --input")
     if a.mode == "full":
         a.input = ROOT / RAW_FILE
-        a.cases = ROOT / CASE_FILE
     if a.mode == "demo":
         a.input = DATA / "synthetic.csv"
-    for f in [a.input, a.cases]:
-        if f and not f.is_file():
-            p.error(f"Missing input: {f.name}")
+    if a.input and not a.input.is_file():
+        p.error(f"Missing input: {a.input.name}")
     return a
 
 
@@ -71,9 +68,9 @@ def main():
         if a.mode == "full":
             from src.preparation import prepare, compare_processed
             prepared = dest / "processed"
-            prepare(blocks, a.cases, prepared)
+            prepare(blocks, prepared)
             compare_processed(prepared, DATA / "processed")
-        summarize(blocks, tables, study=a.mode == "full", annotations=a.cases)
+        summarize(blocks, tables, study=a.mode == "full")
         fit_models(blocks, tables, quick=a.mode == "demo")
     report = checks(tables, a.mode)
     if not a.no_figures:
@@ -90,8 +87,6 @@ def main():
     if a.mode != "custom":
         base = ROOT / ("reference/demo" if a.mode == "demo" else "source_data")
         inputs["reference_tables"] = {p.name: digest(p) for p in sorted(base.glob("*.csv"))}
-    if a.cases:
-        inputs["case_ids"] = digest(a.cases)
     if a.mode == "full":
         inputs["cities"] = digest(DATA / "cities.csv")
         inputs["city_types"] = digest(DATA / "raw/city_types.csv")

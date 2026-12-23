@@ -1,15 +1,11 @@
-"""Table 3, Figures 1 to 3, city profiles and case evidence."""
+"""Table 3, Figures 1 to 3 and city profiles."""
 
-from pathlib import Path
 import numpy as np
 import pandas as pd
 from matplotlib.mlab import GaussianKDE
 
-from .preparation import case_crosswalk
-from .inputs import DATA, STAGES, TYPES, LAND_NAMES, METRICS, UNITS, PANEL1, ranks, write, digest
+from .inputs import DATA, STAGES, TYPES, LAND_NAMES, METRICS, UNITS, PANEL1, ranks, write
 
-CASE_FILE = Path("data/raw/case_ids.csv")
-CASE_SHA = "48bb362aa26db8963a3cf8938ddd4c0500df53fde3347b1ae4dd5fd83ab896b7"
 REGIONS = ["East", "Central", "West", "Northeast"]
 
 
@@ -216,45 +212,10 @@ def describe(d, cities, out):
     write(audit, out / "sample_flow.csv")
 
 
-def case_evidence(d, annotations, out):
-    """Section 5. Join the two Caohejing blocks to the case crosswalk."""
-    if digest(annotations) != CASE_SHA:
-        raise ValueError("Unexpected case ID file. Check data/raw/case_ids.csv.")
-    ann = case_crosswalk(d, annotations)
-    ids = ann.loc[ann["案例名称"].eq("上海 · 漕河泾科技创业中心、漕河泾国际孵化中心")]
-    site = d.merge(
-        ids, left_on=["OBJECTID", "city"], right_on=["OBJECTID", "DSMC"], validate="one_to_one"
-    )
-    if len(site) != 2 or set(site.land) != {"商业服务业设施用地"}:
-        raise ValueError("Unexpected Caohejing crosswalk.")
-    value = np.average(site.LWMD * 1e3, weights=site.JFMJ)
-    write(
-        [
-            dict(
-                case="Shanghai Caohejing",
-                evidence="Area-weighted block calculation",
-                n_blocks=len(site),
-                road_km_per_km2=value,
-                source="Section 5, CAUPD and project crosswalk",
-            ),
-            dict(
-                case="Shanghai Silicon Alley",
-                evidence="Quoted case statistic",
-                n_blocks=None,
-                road_km_per_km2=30.9,
-                source="Section 5, CAUPD (2025), p. 35",
-            ),
-        ],
-        out / "case_evidence.csv",
-    )
-
-
-def summarize(d, out, *, study=False, annotations=None):
+def summarize(d, out, *, study=False):
     t = table3_and_capture(d, out)
     write(derive_overlaps(t), out / "fig2b_overlap.csv")
     cities = city_profiles(d, study)
     write(cities, out / "city_profile.csv")
     city_outputs(cities, out, study)
     describe(d, cities, out)
-    if study:
-        case_evidence(d, annotations, out)

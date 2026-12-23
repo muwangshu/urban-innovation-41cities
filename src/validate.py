@@ -24,7 +24,6 @@ def replay(out):
         "model_fits",
         "model_support",
         "sample_flow",
-        "case_evidence",
     ):
         shutil.copyfile(SOURCE / (stem + ".csv"), out / (stem + ".csv"))
     cities = get("city_profile")

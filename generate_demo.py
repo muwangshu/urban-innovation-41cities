@@ -36,8 +36,8 @@ def synthetic():
                     if c == 2
                     else np.clip(np.round(4 + 2 * urban + rng.normal(0, 2)) * 10, 0, 100),
                     SYSSDYX=rng.uniform(0.02, 0.70),
-                    LWMD=rng.uniform(0.002, 0.03),
                 )
+                rng.random()  # Preserve the original draw sequence for the remaining fields.
                 row["距离公共中心距离"] = 1000 * np.exp(
                     1 - 0.6 * urban + 0.45 * ("S" in flags) + rng.normal(0, 0.33)
                 )

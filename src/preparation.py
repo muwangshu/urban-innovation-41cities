@@ -1,30 +1,8 @@
 """Export the cleaned observations, comparison sets and fitted-design inputs."""
-import csv
-from pathlib import Path
 import pandas as pd
 
 from .inputs import DATA, LANDS, STAGES, PAIRS, METRICS, ranks
 from .analysis import pair_sample
-
-CAOHEJING = "上海 · 漕河泾科技创业中心、漕河泾国际孵化中心"
-
-
-def case_crosswalk(d, path):
-    with Path(path).open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.reader(f))
-    lookup = d.set_index("OBJECTID").city
-    links = []
-    for nr, row in enumerate(rows[1:], 2):
-        for nc, value in enumerate(row[2:7], 3):
-            if value.strip():
-                oid = int(value)
-                links.append(dict(source_row=nr, source_column=nc, 案例名称=row[1],
-                                  OBJECTID=oid, DSMC=lookup.loc[oid],
-                                  used_for_road_density=int(row[1] == CAOHEJING)))
-    result = pd.DataFrame(links)
-    if len(result) != 23 or not result.OBJECTID.is_unique or result.used_for_road_density.sum() != 2:
-        raise ValueError("Expected 23 distinct annotated blocks and two Caohejing records.")
-    return result
 
 
 def study_cities(d):
@@ -42,16 +20,14 @@ def export(data, path):
                 float_format="%.17g", na_rep="")
 
 
-def prepare(d, case_ids, output):
+def prepare(d, output):
     output.mkdir(parents=True, exist_ok=False)
     export(study_cities(d), output / "city_crosswalk.csv")
-    export(case_crosswalk(d, case_ids), output / "case_crosswalk.csv")
     ready = d[["OBJECTID", "city", "land", "JFMJ", "log_area", *STAGES, "labels"]].copy()
     ready["hotspot"] = d.labels.ge(1).astype(int)
     ready["multiple"] = d.labels.ge(2).astype(int)
     ready["far_valid"] = d.far.notna().astype(int)
     ready["entropy_adjusted"] = d.YDHHD.lt(0).astype(int)
-    ready["road_density"] = d.LWMD * 1000
     comparisons = []
     fit_scores = {}
     for key in METRICS:
@@ -79,10 +55,11 @@ def prepare(d, case_ids, output):
 
 
 def compare_processed(actual, expected):
-    names = {f.name for f in expected.glob("*.csv")}
-    if len(names) != 5 or {f.name for f in actual.glob("*.csv")} != names:
-        raise ValueError("Missing processed data.")
+    names = {"blocks_clean.csv", "city_crosswalk.csv", "model_input.csv", "pair_membership.csv"}
+    for folder in (actual, expected):
+        if {f.name for f in folder.glob("*.csv")} != names:
+            raise ValueError(f"Unexpected processed file list in {folder}")
     for name in sorted(names):
         pd.testing.assert_frame_equal(pd.read_csv(actual / name), pd.read_csv(expected / name),
                                       atol=1e-10, rtol=1e-12, obj=name)
-    print("PASS | 5 processed data files")
+    print(f"PASS | {len(names)} processed data files")

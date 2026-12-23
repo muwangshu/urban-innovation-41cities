@@ -47,7 +47,6 @@ NUMERIC = [
     "DTFGBL",
     "SYSSDYX",
     "距离公共中心距离",
-    "LWMD",
 ] + [s + t for s in TYPES.values() for t in ("热点", "主体")]
 COLUMNS = ["OBJECTID", "DSMC", "ZYDLX", *NUMERIC]
 
@@ -64,7 +63,7 @@ def write(frame, path):
 
 
 def read_blocks(path, *, verify_source=False):
-    """Accept extra fields. Read only the 21 columns listed in the data dictionary."""
+    """Accept extra fields and read the analytical columns listed in the data dictionary."""
     if verify_source and digest(path) != RAW_SHA:
         raise ValueError(
             "Different input file. Use the exact study export for full mode or custom for a new extract."
